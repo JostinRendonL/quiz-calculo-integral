@@ -1,0 +1,30 @@
+# Entorno virtual de Python
+venv/
+.venv/
+env/
+
+# Bytecode compilado de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Variables de entorno (NUNCA subir al repositorio)
+.env
+.env.local
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Distribución y builds
+dist/
+build/
+*.egg-info/

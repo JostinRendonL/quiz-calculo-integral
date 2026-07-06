@@ -1,0 +1,13 @@
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+docs/
+*.md
+Iniciar Quiz.bat
+.vscode/
+.idea/

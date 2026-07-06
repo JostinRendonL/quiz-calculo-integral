@@ -1,0 +1,559 @@
+/* ============================================
+   Quiz de Área Bajo/Entre Curvas
+   Tema claro y sobrio (estilo Symbolab / Mathway)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-alt: #f7f9fc;
+    --border: #e3e7ee;
+    --border-strong: #cdd4e0;
+
+    --text: #1e2632;
+    --text-secondary: #5b6675;
+    --text-muted: #8a93a3;
+
+    --primary: #2f6bff;
+    --primary-hover: #1f56e0;
+    --primary-weak: #eef3ff;
+    --accent-2: #e8590c;      /* segunda curva */
+
+    --green: #17994f;
+    --green-weak: #eafaf0;
+    --red: #d1364a;
+    --red-weak: #fdeef0;
+
+    --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --font-heading: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-xs: 0 1px 2px rgba(23, 33, 51, 0.05);
+    --shadow-sm: 0 2px 8px rgba(23, 33, 51, 0.06);
+    --shadow-md: 0 6px 20px rgba(23, 33, 51, 0.08);
+
+    --transition: 0.18s ease;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cfd6e2; border-radius: 5px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #b6bfcf; }
+
+.app-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.25rem 3rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.hero-header {
+    position: relative;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-bg-overlay { display: none; }
+
+.hero-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    background: var(--primary-weak);
+    color: var(--primary);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.gradient-text { color: var(--primary); }
+
+.hero-subtitle {
+    margin-top: 0.6rem;
+    max-width: 30rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    min-width: 108px;
+    box-shadow: var(--shadow-xs);
+}
+
+.stat-icon {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.stat-svg { color: var(--primary); }
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 0.15rem;
+}
+
+.stat-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   QUIZ LAYOUT + CARDS
+   ============================================ */
+.quiz-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.quiz-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.glass-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.card-title svg { color: var(--primary); }
+
+/* ---- Level selection ---- */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+}
+
+.level-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.3rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition);
+    font-family: var(--font-body);
+}
+
+.level-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.level-card .level-name {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.level-card .level-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.level-card-bonus { border-color: #f2d3ba; }
+.level-card-bonus:hover { border-color: var(--accent-2); }
+.level-card-bonus .level-name { color: var(--accent-2); }
+
+/* ---- Progress ---- */
+.quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.7rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-xs);
+}
+
+.quiz-progress #quiz-progress-text { margin-left: auto; }
+
+.quiz-progress span { color: var(--text-secondary); }
+.quiz-progress span:last-child { color: var(--primary); font-weight: 700; }
+
+.btn-exit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-exit:hover {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-weak);
+}
+
+/* ---- Chart ---- */
+.chart-card { padding: 1rem; }
+
+.chart-wrapper {
+    width: 100%;
+    height: 420px;
+}
+
+/* ---- Equation / statement ---- */
+.equation-card { padding: 1.25rem 1.4rem; }
+
+.equation-container {
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text);
+    overflow-x: auto;
+}
+
+/* ---- Options ---- */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.7rem;
+}
+
+.option-btn {
+    padding: 0.95rem 1rem;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.option-btn:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: var(--primary-weak);
+}
+
+.option-btn.disabled { cursor: default; }
+
+.option-btn.selected { border-color: var(--primary); }
+
+.option-btn.correct {
+    border-color: var(--green);
+    background: var(--green-weak);
+    color: var(--green);
+    font-weight: 600;
+}
+
+.option-btn.incorrect {
+    border-color: var(--red);
+    background: var(--red-weak);
+    color: var(--red);
+    font-weight: 600;
+}
+
+/* ---- Feedback ---- */
+.feedback-banner {
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-align: center;
+    box-shadow: none;
+}
+
+.feedback-banner.correct {
+    background: var(--green-weak);
+    border: 1px solid #bfe6cd;
+    color: var(--green);
+}
+
+.feedback-banner.incorrect {
+    background: var(--red-weak);
+    border: 1px solid #f2c4cb;
+    color: var(--red);
+}
+
+/* ---- Explanation / steps ---- */
+.explanation-card { padding: 1.4rem; }
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.step-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    background: var(--surface-alt);
+    transition: var(--transition);
+}
+
+.step-item:hover { border-color: var(--border-strong); }
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.step-content {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    overflow-x: auto;
+}
+
+.step-content strong { color: var(--text); }
+
+/* Cajas de fórmulas dentro de los pasos */
+.math-box {
+    text-align: center;
+    padding: 0.6rem 0.7rem;
+    margin: 0.5rem 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+}
+
+.math-box-sm { font-size: 0.9rem; padding: 0.45rem 0.6rem; }
+
+.math-box-accent {
+    background: var(--primary-weak);
+    border-color: #cfe0ff;
+}
+
+/* ---- Primary button ---- */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    align-self: center;
+    padding: 0.85rem 1.75rem;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover { background: var(--primary-hover); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: translateY(1px); }
+
+/* ---- Score screen ---- */
+.score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: 2.5rem 1.5rem;
+}
+
+.score-value {
+    font-family: var(--font-heading);
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+}
+
+.score-message {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 26rem;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.footer-separator { color: var(--border-strong); }
+
+.footer-right { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+.tech-badge {
+    padding: 0.2rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.hidden { display: none !important; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+    .app-container { padding: 0 0.9rem 2.5rem; }
+    .hero-header { padding: 1.5rem 0 1.25rem; }
+    .hero-text h1 { font-size: 1.55rem; }
+    .hero-subtitle { font-size: 0.86rem; }
+    .hero-stats { width: 100%; }
+    .stat-item { flex: 1; min-width: 90px; }
+    .chart-card { padding: 0.6rem; }
+    .chart-wrapper { height: 320px; }
+    .glass-card { padding: 1.1rem; }
+    .card-title { font-size: 0.98rem; }
+    .equation-card { padding: 1rem; }
+    .equation-container { font-size: 0.9rem; }
+    .step-content { font-size: 0.86rem; }
+    .math-box-sm { font-size: 0.82rem; }
+    .score-value { font-size: 2.4rem; }
+    .btn-primary { width: 100%; }
+}

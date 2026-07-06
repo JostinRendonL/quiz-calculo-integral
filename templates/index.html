@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Área Bajo/Entre Curvas | Cálculo Integral</title>
+    <meta name="description" content="Quiz interactivo de opción múltiple sobre área bajo una curva y área entre curvas, con niveles de dificultad y explicación paso a paso. Proyecto universitario de Cálculo Integral.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∫</text></svg>">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <!-- Plotly.js para gráficas interactivas -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+
+    <!-- MathJax para renderizar fórmulas matemáticas bonitas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- HERO / HEADER -->
+        <header class="hero-header">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        Proyecto de Cálculo Integral
+                    </div>
+                    <h1>Quiz de Área<br><span class="gradient-text">Bajo/Entre Curvas</span></h1>
+                    <p class="hero-subtitle">Elige un nivel, mira la gráfica, escoge la respuesta correcta y revisa el procedimiento paso a paso — integración simbólica real, igual que en clase.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">∫</span>
+                        <span class="stat-label">Integración exacta</span>
+                        <span class="stat-desc">Antiderivadas reales</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-svg"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="stat-label">Gráfica en vivo</span>
+                        <span class="stat-desc">Una por pregunta</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-svg"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </span>
+                        <span class="stat-label">Niveles</span>
+                        <span class="stat-desc">Fácil → Difícil</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <main class="quiz-container">
+
+            <!-- SCREEN 1: SELECCIÓN DE NIVEL -->
+            <section class="quiz-screen" id="screen-level-select">
+                <div class="glass-card">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Elige un nivel de dificultad
+                    </h2>
+                    <div class="level-grid">
+                        <button type="button" class="level-card" data-level="facil">
+                            <span class="level-name">Fácil</span>
+                            <span class="level-desc">Área bajo una sola curva</span>
+                        </button>
+                        <button type="button" class="level-card" data-level="medio">
+                            <span class="level-name">Medio</span>
+                            <span class="level-desc">Área entre dos curvas</span>
+                        </button>
+                        <button type="button" class="level-card" data-level="dificil">
+                            <span class="level-name">Difícil</span>
+                            <span class="level-desc">Varias regiones y eje Y</span>
+                        </button>
+                        <button type="button" class="level-card" data-level="mixto">
+                            <span class="level-name">Mixto</span>
+                            <span class="level-desc">Un poco de todos los niveles</span>
+                        </button>
+                        <button type="button" class="level-card level-card-bonus" data-level="bonus">
+                            <span class="level-name">Bonus: Teoría</span>
+                            <span class="level-desc">Técnicas de integración</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: QUIZ ACTIVO -->
+            <section class="quiz-screen hidden" id="screen-quiz">
+                <div class="quiz-progress">
+                    <button type="button" class="btn-exit" id="btn-exit-quiz">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        Salir
+                    </button>
+                    <span id="quiz-progress-text">Pregunta 1 / 10</span>
+                    <span id="quiz-score-text">Puntaje: 0</span>
+                </div>
+
+                <!-- Gráfica (solo para preguntas de área) -->
+                <div class="glass-card chart-card" id="chart-card">
+                    <div class="chart-wrapper" id="plotly-chart"></div>
+                </div>
+
+                <!-- Planteamiento / enunciado -->
+                <div class="glass-card equation-card">
+                    <div class="equation-container tex2jax_process" id="question-statement"></div>
+                </div>
+
+                <!-- Opciones -->
+                <div class="glass-card">
+                    <div class="options-grid" id="options-container"></div>
+                </div>
+
+                <!-- Feedback -->
+                <div class="glass-card feedback-banner hidden" id="feedback-banner">
+                    <span id="feedback-text"></span>
+                </div>
+
+                <!-- Explicación paso a paso -->
+                <div class="glass-card explanation-card hidden" id="explanation-card">
+                    <h2 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        Procedimiento paso a paso
+                    </h2>
+                    <div class="steps-list" id="steps-container"></div>
+                </div>
+
+                <button type="button" class="btn-primary hidden" id="btn-next-question">
+                    <span>Siguiente pregunta →</span>
+                </button>
+            </section>
+
+            <!-- SCREEN 3: RESULTADO FINAL -->
+            <section class="quiz-screen hidden" id="screen-score">
+                <div class="glass-card score-card">
+                    <h2 class="card-title" style="align-self: center;">¡Quiz completado!</h2>
+                    <div class="score-value" id="score-final">0 / 0</div>
+                    <p class="score-message" id="score-message"></p>
+                    <button type="button" class="btn-primary" id="btn-restart">
+                        <span>Elegir otro nivel</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- PIE DE PÁGINA -->
+        <footer>
+            <div class="footer-left">
+                <span>© 2026 Quiz de Área Bajo/Entre Curvas</span>
+                <span class="footer-separator">•</span>
+                <span>Proyecto de Cálculo Integral</span>
+            </div>
+            <div class="footer-right">
+                <span class="tech-badge">Flask</span>
+                <span class="tech-badge">SymPy</span>
+                <span class="tech-badge">SciPy</span>
+                <span class="tech-badge">Plotly.js</span>
+                <span class="tech-badge">MathJax</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
