@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressText = document.getElementById('quiz-progress-text');
     const scoreText = document.getElementById('quiz-score-text');
     const chartCard = document.getElementById('chart-card');
+    const quizTop = document.getElementById('quiz-top');
     const questionStatement = document.getElementById('question-statement');
     const optionsContainer = document.getElementById('options-container');
     const feedbackBanner = document.getElementById('feedback-banner');
@@ -105,10 +106,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (q.type === 'graph') {
             chartCard.classList.remove('hidden');
+            quizTop.classList.remove('single');
             questionStatement.innerHTML = `$$${q.statement_latex}$$`;
             drawChart(q.axis, q.plot_data, q.f_latex, q.g_latex, null);
         } else {
             chartCard.classList.add('hidden');
+            quizTop.classList.add('single');
             questionStatement.innerHTML = q.question;
         }
 

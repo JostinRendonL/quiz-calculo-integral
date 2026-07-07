@@ -116,19 +116,24 @@
                     <span id="quiz-score-text">Puntaje: 0</span>
                 </div>
 
-                <!-- Gráfica (solo para preguntas de área) -->
-                <div class="glass-card chart-card" id="chart-card">
-                    <div class="chart-wrapper" id="plotly-chart"></div>
-                </div>
+                <!-- Zona superior: gráfica a la izquierda, enunciado + opciones a la derecha -->
+                <div class="quiz-top" id="quiz-top">
+                    <!-- Gráfica (solo para preguntas de área) -->
+                    <div class="glass-card chart-card" id="chart-card">
+                        <div class="chart-wrapper" id="plotly-chart"></div>
+                    </div>
 
-                <!-- Planteamiento / enunciado -->
-                <div class="glass-card equation-card">
-                    <div class="equation-container tex2jax_process" id="question-statement"></div>
-                </div>
+                    <div class="quiz-answer">
+                        <!-- Planteamiento / enunciado -->
+                        <div class="glass-card equation-card">
+                            <div class="equation-container tex2jax_process" id="question-statement"></div>
+                        </div>
 
-                <!-- Opciones -->
-                <div class="glass-card">
-                    <div class="options-grid" id="options-container"></div>
+                        <!-- Opciones -->
+                        <div class="glass-card">
+                            <div class="options-grid" id="options-container"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Feedback -->
