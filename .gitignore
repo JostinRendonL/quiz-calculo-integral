@@ -28,3 +28,8 @@ desktop.ini
 dist/
 build/
 *.egg-info/
+
+# Material de exposición (no forma parte de la app desplegada)
+docs/*.pptx
+docs/*.docx
+docs/~$*
