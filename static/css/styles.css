@@ -536,20 +536,33 @@ body {
    ============================================ */
 footer {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    flex-direction: column;
+    gap: 0.6rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
     font-size: 0.8rem;
     color: var(--text-muted);
 }
 
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+}
+
 .footer-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .footer-separator { color: var(--border-strong); }
 
 .footer-right { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+.footer-credit {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
 
 .tech-badge {
     padding: 0.2rem 0.6rem;
